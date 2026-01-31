@@ -50,7 +50,6 @@ int main(void){
     double setpoint = 1200.0;
     double duty = 0.0;
 
-    printf("t,setpoint_rpm,speed_rpm,duty_percent\n");
 
     for(int i=0; i<steps; ++i){
         double t=i*dt;
@@ -61,7 +60,7 @@ int main(void){
         duty = pid_update(&pid, setpoint, speed, dt);
         speed = motor_step(speed, duty, dt);
 
-        printf("%.3f,%.1f,%.1f,%.2f\n", t, setpoint, speed, duty);
+        printf("t=%.3f, setpoint_rpm=%.1f, speed_rpm=%.1f, duty_percent=%.2f\n", t, setpoint, speed, duty);
     }
 
     return 0;
